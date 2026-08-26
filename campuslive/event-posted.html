@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Event posted — CampusLive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main-content">
+  <div class="container section">
+    <div class="form-shell" style="text-align:center;" id="confirm-root">
+      <p>Loading…</p>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    renderChrome("post");
+    const id = qs("id");
+    const event = id ? Store.getEvent(id) : null;
+    const root = document.getElementById("confirm-root");
+
+    if (!event) {
+      root.innerHTML = `
+        <h1 style="font-size:1.6rem;">We couldn't find that event</h1>
+        <p style="color:var(--ink-soft);margin-top:10px;">It may not have saved correctly. Please try posting again.</p>
+        <a class="btn btn--primary" style="margin-top:20px;" href="post-event.html">Post an event</a>`;
+      return;
+    }
+
+    const link = `${window.location.origin}${window.location.pathname.replace("event-posted.html","event-detail.html")}?id=${encodeURIComponent(event.id)}`;
+
+    root.innerHTML = `
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--sage-tint);color:var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.6rem;">✓</div>
+      <h1 style="font-size:1.6rem;">Your event is live</h1>
+      <p style="color:var(--ink-soft);margin-top:10px;">"${escapeHTML(event.title)}" is now visible to every student browsing CampusLive.</p>
+
+      <div class="callout callout--info" style="text-align:left;margin-top:26px;">
+        Keep the passcode you set safe — you'll need it any time you want to edit details or remove this event from <a href="my-events.html" style="text-decoration:underline;">Manage my event</a>.
+      </div>
+
+      <div class="field" style="text-align:left;margin-top:22px;">
+        <label>Shareable link</label>
+        <input type="text" readonly value="${escapeHTML(link)}" id="share-link" onclick="this.select()" />
+      </div>
+
+      <div class="form-actions" style="justify-content:center;">
+        <a class="btn btn--primary" href="event-detail.html?id=${encodeURIComponent(event.id)}">View your event page</a>
+        <a class="btn btn--ghost" href="events.html">Browse all events</a>
+      </div>
+    `;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — CampusLive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main-content">
+  <div class="container page-hero">
+    <h1>About CampusLive</h1>
+    <p>A shared board so no student misses out on a hackathon, fest, or seminar just because it happened at a different college.</p>
+  </div>
+
+  <div class="container section prose">
+    <h2>Why this exists</h2>
+    <p>Great college events get lost in WhatsApp forwards and Instagram stories that never reach students outside that one campus. CampusLive gives every event manager — from a college's official events committee to a single hackathon organizer — one place to post the details once, and every visitor a single board to search across colleges.</p>
+
+    <h2>How it works today</h2>
+    <p>This build runs entirely in your browser: event data is stored using your browser's local storage, with no server, database, or account system required. That keeps the project simple, fast, and free to host as a static site — but it also means events are only visible on the browser/device that posted or seeded them, and won't automatically appear for other visitors on other devices.</p>
+    <ul>
+      <li>Anyone can post an event with a passcode they choose — no account needed.</li>
+      <li>The same passcode is required to edit or delete that event later.</li>
+      <li>All content is shown as entered — CampusLive does not verify organizers, colleges, or payments.</li>
+    </ul>
+
+    <h2>Making it a real multi-college platform</h2>
+    <p>To have events genuinely shared across every visitor and device, the data layer in <code>js/store.js</code> is written so it can be swapped for a real backend — for example Firebase Firestore, Supabase, or a small Node/Express API — without changing any page. That's the natural next step for anyone forking this project for production use.</p>
+
+    <h2>Open source</h2>
+    <p>CampusLive is built as a static, dependency-free site (plain HTML, CSS, and JavaScript) so it's easy to read, fork, and deploy on GitHub Pages, Netlify, or Vercel.</p>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => renderChrome("about"));</script>
+</body>
+</html>

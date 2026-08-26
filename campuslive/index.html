@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusLive — Every college event, in one place</title>
+<meta name="description" content="Discover hackathons, fests, workshops and seminars happening across colleges. Event managers post once, every student can find it." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%232E2A6B%22/><path d=%22M16 8 L23 12 L16 16 L9 12 Z%22 fill=%22%23F4A623%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main-content">
+
+  <section class="hero">
+    <div class="hero-wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Live campus events board</span>
+        <h1>Every college fest, <span class="hl">hackathon</span> and seminar — on one board.</h1>
+        <p class="lead">Event managers post once. Students at any college — from DAV College to University of Mumbai's affiliates and beyond — can find it, check the entry fee, and register.</p>
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="post-event.html">Post your college's event</a>
+          <a class="btn btn--ghost" href="events.html">Browse upcoming events</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b id="stat-events">0</b><span>Upcoming events</span></div>
+          <div class="stat"><b id="stat-colleges">0</b><span>Colleges represented</span></div>
+          <div class="stat"><b id="stat-free">0</b><span>Free-entry events</span></div>
+        </div>
+      </div>
+      <div class="flyer-stack" aria-hidden="true">
+        <div class="flyer flyer--a">
+          <span class="tag">Hackathon</span>
+          <h3>CodeStorm 2026</h3>
+          <div class="meta">₹500 · Team of 4</div>
+        </div>
+        <div class="flyer flyer--b">
+          <span class="tag">Cultural Fest</span>
+          <h3>Kaleidoscope</h3>
+          <div class="meta">₹150 · 3 days</div>
+        </div>
+        <div class="flyer flyer--c">
+          <span class="tag">Guest Talk</span>
+          <h3>Careers in AI</h3>
+          <div class="meta">Free entry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Happening soon</h2>
+          <p>Freshly posted and upcoming events across colleges.</p>
+        </div>
+        <a class="btn btn--ghost" href="events.html">View all events →</a>
+      </div>
+      <div class="event-grid" id="featured-grid">
+        <!-- injected by home.js -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>How CampusLive works</h2>
+          <p>No sign-up walls. No app to install. Just a shared board.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Post the event</h3>
+          <p>An event manager fills in the details — dates, venue, entry fee, and a passcode they'll use to edit it later.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>It goes on the board</h3>
+          <p>The event appears instantly under its category and college, searchable by every visitor.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Students discover & register</h3>
+          <p>Anyone browsing the board can filter by college or category and register through the organizer's link.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
